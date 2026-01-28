@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практика SCSS</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+    <header class="top">
+        <div class="wrap">
+            <h1 class="top__title">
+                SCSS (SASS) — практика на одной странице
+            </h1>
+            <p class="top__subtitle">
+                Каждая секция — маленькая задача + результат на экране.
+            </p>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="block" id="scss-in-css">
+            <h2 class="block__title">
+                0) SCSS превращается в CSS
+            </h2>
+            <p class="black__desc">
+                Здесь мы пишем обычные стили — они одинаково работают в CSS и в SCSS. Разница только в том, что SCSS потом компилируется в CSS.
+            </p>
+
+            <div class="demo">
+                <div class="demo__card">
+                    <h3 class="demo__title">
+                        Карточка 
+                    </h3>
+                    <p class="demo__text">
+                        Если это красиво оформилось — CSS подключился ✅
+                    </p>
+                    <button class="btn">Кнопка</button>
+                </div>
+
+                <div class="task">
+                    <p class="task__title">
+                        Мини-задача:
+                    </p>
+                    <ol>
+                        <li>Открой scss/style.scss и поменяй padding у кнопки.</li>
+                        <li>Сохрани файл и убедись, что css/style.css обновился автоматически.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="block" id="scss-in-css">
+            <h2 class="block__title">
+                1) Переменные ($variables)
+            </h2>
+            <p class="black__desc">
+                В SCSS можно хранить цвета/размеры в переменных. Это убирает повторения и ускоряет правки.
+            </p>
+
+            <div class="demo">
+                <div class="demo__card card">
+                    <div class="badgee">NEW</div>
+                    <h3 class="demo__title">
+                        Карточка с переменными
+                    </h3>
+                    <p class="demo__text">
+                        Цвета, радиус, отступы и тень берутся из переменных.
+                    </p>
+                    <button class="btn btn--ghost">Вторичная</button>
+                    <button class="btn">Основная</button>
+                </div>
+
+                <div class="task">
+                    <p class="task__title">
+                        Мини-задача:
+                    </p>
+                    <ol>
+                        <li>Поменяй $accent — изменится цвет основной кнопки.</li>
+                        <li>Поменяй $radius — изменится скругление карточки и кнопок.</li>
+                        <li>Поменяй $pad — изменятся внутренние отступы карточки.</li>
+                        <li>Поменяй $shadow — изменится “глубина” карточки.</li>
+                        <li>Поменяй $bg — изменится фон всей страницы.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="block" id="nesting">
+            <h2 class="block__title">
+                2) Вложенность + & - подстановка текущего селектора
+            </h2>
+            <p class="black__desc">
+                Здесь мы пишем стили “как HTML”: внутри .card описываем заголовок, текст и кнопки. А через & делаем состояния (:hover) и модификаторы.
+            </p>
+
+            <div class="demo">
+                <div class="demo__card card card--accent">
+                    <h3 class="card__title">
+                        Карточка со вложенностью
+                    </h3>
+                    <p class="card__text">
+                        Наведи на карточку и кнопку — должны быть эффекты
+                    </p>
+                    <button class="btn btn--ghost">Вторичная</button>
+                    <button class="btn">Основная</button>
+                </div>
+
+                <div class="task">
+                    <p class="task__title">
+                        Мини-задача:
+                    </p>
+                    <ol>
+                        <li>Сделай так, чтобы при hover карточка чуть “поднималась”.</li>
+                        <li>Сделай hover у .btn: лёгкое поднятие и небольшая прозрачность.</li>
+                        <li>Сделай hover у .btn--ghost: полупрозрачный фон.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="block" id="scss-in-css">
+            <h2 class="block__title">
+                3) Миксины (@mixin / @include)
+            </h2>
+            <p class="black__desc">
+                Один раз описали повторяющиеся стили — используем в разных местах. Это не магия: в CSS просто “вставятся” свойства.
+            </p>
+
+            <div class="demo">
+                <div class="demo__card demo__card--centered">
+                    <div class="pill">Я по центру (flex-center)</div>
+                </div>
+                <div class="task">
+                    <p class="task__title">
+                        Мини-задача:
+                    </p>
+                    <ol>
+                        <li>Сделай миксин <b>flex-center</b> и примени его к блоку справа/слева.</li>
+                        <li>Сделай миксин для <b>hover-эффекта</b> и подключи его к .btn.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="botton">
+        <div class="wrap">
+            <p class="bottom__text">
+                Дальше: 1) Переменные → 2) Вложенность → 3) Миксины → 4) Мини-рефакторинг
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

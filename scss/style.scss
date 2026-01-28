@@ -1,0 +1,154 @@
+$bg: #0b1d26;
+$text: #eaf2f7;
+$mutued: rgba(234,242,247,0.75);
+$accant: #ff4d4d;
+$accant-2: #2dd4bf;
+$radius: 12px;
+$pad: 16px;
+$shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+@mixin flex-center{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@mixin hover-lift($y:-2px){
+    transition: transform 150ms ease, opacity 150ms ease;
+    &:hover{
+        transform: translateY($y);
+        opacity: 0.92;
+    }
+    &:active{
+        transform: translateY(0px);
+         opacity: 0.85;
+    }
+}
+*{
+    box-sizing: border-box;
+}
+body{
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: $bg;
+    color: $text;
+}
+.wrap{
+    padding: 0 $pad;
+}
+.top{
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.088);
+    @include flex-center();
+}
+.top__title{
+    margin: 0 0 8px;
+    font-size: 28px;
+}
+.top__subtitle{
+    margin: 0;
+    color: $mutued;
+}
+.block{
+    width: 1440px;
+    margin: 0 auto;
+    padding: 22px 0;
+}
+.block__title{
+    margin: 0 0 10px;
+    font-size: 20px;
+}
+.block__desc{
+    margin: 0 0 14px;
+    color: $mutued;
+    max-width: 820px;
+}
+.demo{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+.demo__card{
+    padding: $pad;
+    border-radius: $radius;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.096);
+}
+.card{
+    padding: $pad;
+    border-radius: $radius;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.096);
+    box-shadow: $shadow;
+    transition: transform 150ms ease, border-color 150ms ease;
+    @include hover-lift();
+
+    &:hover{
+        transform: translateY(-4px);
+        border-color: hsla(0, 0%, 100%, 0.18);
+    }
+
+    &__title{
+        margin: 0 0 6px;
+    }
+    &__text{
+        margin: 0 0 12px;
+        color: $mutued;
+    }
+    &--accent{
+        border-color: rgba(255,77,77,0.35);
+    }
+}
+.demo__title{
+    margin: 0 0 6px;
+}
+.demo__text{
+    margin: 0 0 12px;
+    color: $mutued;
+}
+.btn{
+    border: 0;
+    border-radius: $radius;
+    background: $accant;
+    color: $text;
+    cursor: pointer;
+    padding: 12px $pad;
+    @include hover-lift();
+}
+.bottom{
+    border-top: 1px solid rgba(255, 255, 255, 0.082);
+}
+.bottom__text{
+    margin: 0;
+    color: $mutued;
+}
+.badgee{
+    display: inline-block;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 100px;
+    background-color: $accant-2;
+    color: #0b1d26;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+.btn--ghost{
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.267);
+    color: $text;
+    margin-right: 8px;
+    @include hover-lift();
+}
+.pill{
+    padding: 10px 14px;
+    border-radius: 100px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.demo__card--centered{
+    @include flex-center();
+    min-height: 140px;
+}
+.botton{
+    @include flex-center();
+}
